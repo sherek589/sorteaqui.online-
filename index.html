@@ -1,0 +1,1166 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sorte Aqui | Entretenimento e Diversão</title>
+
+<meta name="description" content="Conheça a Sorte Aqui e divirta-se com jogos gratuitos de memória, forca com dicas, quebra-cabeça e gerador de palpites por sonhos.">
+
+<meta name="theme-color" content="#071b15">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(145deg, #071b15, #123e2b, #071b15);
+    color: white;
+    min-height: 100vh;
+    text-align: center;
+}
+
+header {
+    padding: 25px 15px;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 900;
+    color: #f6d66b;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: white;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #d2e3d8;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* BANNER */
+
+.phone {
+    width: 255px;
+    height: 490px;
+    background: #050505;
+    border: 7px solid #343434;
+    border-radius: 38px;
+    margin: 0 auto 30px;
+    padding: 12px;
+    box-shadow: 0 0 35px rgba(0,0,0,.6);
+    position: relative;
+    overflow: hidden;
+}
+
+.phone::before {
+    content: "";
+    position: absolute;
+    width: 85px;
+    height: 17px;
+    background: #050505;
+    border-radius: 20px;
+    top: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.phone-screen {
+    width: 100%;
+    height: 100%;
+    background: #10251a;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.banner-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.banner-link img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.banner-placeholder {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(160deg, #164d31, #071b15);
+}
+
+.banner-placeholder h2 {
+    font-size: 28px;
+    color: #f6d66b;
+    margin-bottom: 15px;
+}
+
+.banner-placeholder p {
+    line-height: 1.6;
+}
+
+/* BOTÃO CADASTRE-SE PISCANTE */
+
+.cta {
+    display: block;
+    width: 100%;
+    padding: 19px 15px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #ffe889, #e5ad35, #ffe889);
+    background-size: 200% auto;
+    color: #142719;
+    font-size: 19px;
+    font-weight: 900;
+    text-decoration: none;
+    box-shadow: 0 0 15px rgba(245,214,108,.7);
+    transition: .3s;
+    animation: chamarAtencao 1.2s infinite;
+}
+
+@keyframes chamarAtencao {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 12px rgba(245,214,108,.5);
+        filter: brightness(1);
+    }
+
+    50% {
+        transform: scale(1.045);
+        box-shadow: 0 0 28px rgba(255,220,100,1);
+        filter: brightness(1.2);
+    }
+}
+
+.cta:hover {
+    filter: brightness(1.2);
+}
+
+/* INFORMAÇÕES */
+
+.info {
+    margin-top: 28px;
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(255,255,255,.07);
+    line-height: 1.7;
+}
+
+.info h3 {
+    color: #f6d66b;
+    margin-bottom: 10px;
+}
+
+/* CATÁLOGO */
+
+.catalog {
+    margin-top: 55px;
+}
+
+.section-title {
+    color: #f6d66b;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.section-description {
+    color: #c8d8cf;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.game-card {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(246,214,107,.2);
+    border-radius: 17px;
+    padding: 22px 15px;
+    transition: .3s;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255,255,255,.13);
+}
+
+.game-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.game-card h3 {
+    color: #f6d66b;
+    margin-bottom: 9px;
+    font-size: 17px;
+}
+
+.game-card p {
+    font-size: 13px;
+    color: #d0ddd4;
+    line-height: 1.5;
+    min-height: 40px;
+}
+
+.game-card button,
+.action-btn {
+    margin-top: 16px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(90deg,#f5d66c,#e5ad35);
+    color: #102719;
+    padding: 12px;
+    width: 100%;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* ÁREA DOS JOGOS */
+
+.game-area {
+    display: none;
+    margin-top: 35px;
+    background: rgba(0,0,0,.25);
+    border: 1px solid rgba(246,214,107,.3);
+    padding: 20px;
+    border-radius: 18px;
+    scroll-margin-top: 20px;
+}
+
+.game-area h2 {
+    color: #f6d66b;
+    margin-bottom: 15px;
+}
+
+.game-area p {
+    line-height: 1.6;
+    color: #dce8df;
+}
+
+.close-btn {
+    background: #a52e2e;
+    color: white;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.status {
+    margin: 15px 0;
+    color: #f6d66b;
+    font-weight: bold;
+}
+
+/* MEMÓRIA */
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+    margin-top: 20px;
+}
+
+.memory-card {
+    aspect-ratio: 1;
+    background: #17452e;
+    border: 2px solid #d6b44f;
+    border-radius: 10px;
+    font-size: clamp(22px, 6vw, 35px);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.memory-card.matched {
+    background: #276d43;
+    border-color: #8ee4a8;
+    cursor: default;
+}
+
+/* FORCA */
+
+.word {
+    font-size: 30px;
+    letter-spacing: 7px;
+    color: #f6d66b;
+    margin: 25px 0;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.hang-hint {
+    background: rgba(246,214,107,.12);
+    border: 1px solid rgba(246,214,107,.4);
+    border-radius: 10px;
+    padding: 14px;
+    margin: 15px 0;
+    color: #f6d66b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.letters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin: 20px 0;
+}
+
+.letters button {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 7px;
+    background: #e6c35c;
+    color: #102719;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.letters button:disabled {
+    opacity: .25;
+    cursor: default;
+}
+
+/* QUEBRA-CABEÇA */
+
+.puzzle-grid {
+    width: min(100%, 360px);
+    aspect-ratio: 1;
+    margin: 20px auto;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    grid-template-rows: repeat(4,1fr);
+    gap: 3px;
+    background: #d7b64d;
+    padding: 3px;
+    border-radius: 8px;
+}
+
+.puzzle-piece {
+    background-repeat: no-repeat;
+    border: 1px solid rgba(255,255,255,.2);
+    cursor: pointer;
+    min-width: 0;
+    min-height: 0;
+}
+
+.puzzle-piece.selected {
+    outline: 3px solid #fff;
+    z-index: 2;
+}
+
+/* SONHOS */
+
+.dream-input {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #d7b64d;
+    background: #10291c;
+    color: white;
+    font-size: 15px;
+    resize: vertical;
+    margin-top: 15px;
+    font-family: Arial;
+}
+
+.dream-input::placeholder {
+    color: #a7b9ad;
+}
+
+.result {
+    display: none;
+    background: rgba(246,214,107,.12);
+    border: 1px solid #f6d66b;
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.result-number {
+    font-size: 38px;
+    color: #f6d66b;
+    font-weight: 900;
+    letter-spacing: 5px;
+    margin: 15px;
+}
+
+.disclaimer {
+    font-size: 11px;
+    color: #b8c9bf;
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+footer {
+    padding: 30px 15px;
+    font-size: 12px;
+    color: #b8c9bf;
+    line-height: 1.8;
+}
+
+@media(max-width:500px) {
+    h1 {font-size:25px;}
+    .phone {width:235px;height:455px;}
+    .games-grid {grid-template-columns:1fr 1fr;gap:9px;}
+    .game-card {padding:16px 9px;}
+    .game-card h3 {font-size:14px;}
+    .game-card p {font-size:11px;}
+    .memory-grid {gap:5px;}
+    .memory-card {font-size:24px;}
+}
+
+@media(max-width:340px) {
+    .games-grid {grid-template-columns:1fr;}
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .cta {
+        animation: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SORTE <span>AQUI</span></div>
+</header>
+
+<main class="container">
+
+<h1>Aposte na sua sorte, descubra novidades e viva novas experiências!</h1>
+
+<p class="subtitle">
+Conheça a Sorte Aqui e acesse nossa plataforma.
+Entre e confira as opções disponíveis!
+</p>
+
+<!-- BANNER -->
+
+<div class="phone">
+    <div class="phone-screen">
+        <a class="bann
+        er-link"
+           href="https://sorteaqui.vip/registro?indicacao=DSMD8ULJ0QJF"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Acessar cadastro Sorte Aqui">
+
+            <img src="banner-sorte-aqui.png"
+                 alt="Banner Sorte Aqui"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+
+            <div class="banner-placeholder" style="display:none">
+                <h2>SORTE AQUI</h2>
+                <p>Sua sorte começa com uma nova oportunidade!</p>
+                <p style="margin-top:25px;color:#f6d66b;font-weight:bold">
+                    TOQUE AQUI PARA ACESSAR
+                </p>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- BOTÃO PISCANTE -->
+
+<a class="cta"
+   href="https://sorteaqui.vip/registro?indicacao=DSMD8ULJ0QJF"
+   target="_blank"
+   rel="noopener noreferrer">
+   ✨ CADASTRE-SE AQUI ✨
+</a>
+
+<div class="info">
+    <h3>🍀 Bem-vindo à Sorte Aqui!</h3>
+    <p>
+        Acesse nossa plataforma pelo banner ou pelo botão acima
+        e confira as opções disponíveis.
+    </p>
+</div>
+
+<!-- CATÁLOGO -->
+
+<section class="catalog" id="jogos">
+
+    <h2 class="section-title">🎮 CENTRAL DE ENTRETENIMENTO</h2>
+
+    <p class="section-description">
+        Escolha seu jogo favorito e divirta-se!
+        Todos os jogos abaixo são gratuitos e destinados exclusivamente ao entretenimento, sem fins lucrativos.
+    </p>
+
+    <div class="games-grid">
+
+        <div class="game-card">
+            <div class="game-icon">🧠</div>
+            <h3>Jogo da Memória</h3>
+            <p>Encontre os pares e avance de nível até completar o desafio.</p>
+            <button onclick="openGame('memory')">JOGAR AGORA</button>
+        </div>
+
+        <div class="game-card">
+            <div class="game-icon">🔤</div>
+            <h3>Jogo da Forca</h3>
+            <p>Descubra as palavras aleatórias usando as dicas disponíveis.</p>
+            <button onclick="openGame('hangman')">JOGAR AGORA</button>
+        </div>
+
+        <div class="game-card">
+            <div class="game-icon">🧩</div>
+            <h3>Quebra-Cabeça</h3>
+            <p>Organize as 12 peças e descubra a imagem escondida.</p>
+            <button onclick="openGame('puzzle')">JOGAR AGORA</button>
+        </div>
+
+        <div class="game-card">
+            <div class="game-icon">🌙</div>
+            <h3>Sonhos e Palpites</h3>
+            <p>Conte seu sonho e receba uma milhar simbólica relacionada à descrição.</p>
+            <button onclick="openGame('dream')">GERAR PALPITE</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- JOGO DA MEMÓRIA -->
+
+<section class="game-area" id="memory">
+
+    <button class="close-btn" onclick="closeGames()">✕ FECHAR JOGO</button>
+
+    <h2>🧠 JOGO DA MEMÓRIA</h2>
+
+    <p>Encontre todos os pares de imagens!</p>
+
+    <div class="status" id="memoryStatus">Nível 1 - 4 imagens</div>
+
+    <div class="memory-grid" id="memoryGrid"></div>
+
+    <button class="action-btn" onclick="startMemory()">REINICIAR JOGO</button>
+
+</section>
+
+<!-- JOGO DA FORCA -->
+
+<section class="game-area" id="hangman">
+
+    <button class="close-btn" onclick="closeGames()">✕ FECHAR JOGO</button>
+
+    <h2>🔤 JOGO DA FORCA</h2>
+
+    <p>Descubra a palavra secreta usando a dica!</p>
+
+    <div class="status" id="hangStatus">Você tem 6 tentativas.</div>
+
+    <div class="word" id="hangWord"></div>
+
+    <div class="hang-hint" id="hangHint">
+        💡 DICA: Descubra a palavra!
+    </div>
+
+    <div class="letters" id="hangLetters"></div>
+
+    <button class="action-btn" onclick="startHangman()">NOVA PALAVRA</button>
+
+</section>
+
+<!-- QUEBRA-CABEÇA -->
+
+<section class="game-area" id="puzzle">
+
+    <button class="close-btn" onclick="closeGames()">✕ FECHAR JOGO</button>
+
+    <h2>🧩 QUEBRA-CABEÇA</h2>
+
+    <p>Toque em duas peças para trocar suas posições.</p>
+
+    <div class="status" id="puzzleStatus">Organize as 12 peças!</div>
+
+    <div class="puzzle-grid" id="puzzleGrid"></div>
+
+    <button class="action-btn" onclick="startPuzzle()">EMBARALHAR NOVAMENTE</button>
+
+</section>
+
+<!-- GERADOR DE SONHOS -->
+
+<section class="game-area" id="dream">
+
+    <button class="close-btn" onclick="closeGames()">✕ FECHAR JOGO</button>
+
+    <h2>🌙 GERADOR DE PALPITES POR SONHOS</h2>
+
+    <p>
+        O que você sonhou? Descreva abaixo e descubra
+        uma milhar simbólica relacionada ao seu sonho.
+    </p>
+
+    <textarea
+        class="dream-input"
+        id="dreamText"
+        placeholder="Exemplo: Sonhei que estava no mar, vi muitos peixes e uma grande lua...">
+    </textarea>
+
+    <button class="action-btn" onclick="generateDream()">
+        ✨ GERAR MEU PALPITE
+    </button>
+
+    <div class="result" id="dreamResult">
+
+        <p>SEU PALPITE DE ENTRETENIMENTO:</p>
+
+        <div class="result-number" id="dreamNumber">0000</div>
+
+        <p id="dreamMeaning"></p>
+
+        <button class="action-btn" onclick="generateDream()">
+            GERAR OUTRO PALPITE
+        </button>
+
+    </div>
+
+    <p class="disclaimer">
+        Os números são gerados por uma brincadeira baseada em palavras
+        e associações simbólicas. Não representam previsão, garantia
+        de resultado ou vantagem em qualquer modalidade de aposta.
+    </p>
+
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 Sorte Aqui - Todos os direitos reservados.</p>
+    <p>Jogos gratuitos destinados exclusivamente ao entretenimento.</p>
+    <p>Não há premiações, pagamentos ou recompensas nos jogos.</p>
+</footer>
+
+<script>
+
+/* CONTROLE DAS TELAS */
+
+function openGame(id) {
+    closeGames();
+
+    const game = document.getElementById(id);
+    game.style.display = "block";
+
+    if(id === "memory") startMemory();
+    if(id === "hangman") startHangman();
+    if(id === "puzzle") startPuzzle();
+
+    setTimeout(() => {
+        game.scrollIntoView({behavior:"smooth",block:"start"});
+    },100);
+}
+
+function closeGames() {
+    document.querySelectorAll(".game-area").forEach(game => {
+        game.style.display = "none";
+    });
+}
+
+/* JOGO DA MEMÓRIA */
+
+const memoryImages = [
+    "🎮","🕹️","🎲","🏆","👾",
+    "🎯","🧩","♟️","🎰","🎳"
+];
+
+let memoryLevel = 1;
+let memoryCards = [];
+let selectedCards = [];
+let memoryLocked = false;
+let memoryMatches = 0;
+
+function startMemory() {
+    memoryLevel = 1;
+    createMemoryLevel();
+}
+
+function createMemoryLevel() {
+
+    const totalImages = 2 + memoryLevel;
+
+    const chosen = [...memoryImages]
+        .sort(() => Math.random() - 0.5)
+        .slice(0,totalImages);
+
+    memoryCards = [...chosen,...chosen]
+        .sort(() => Math.random() - 0.5);
+
+    selectedCards = [];
+    memoryMatches = 0;
+    memoryLocked = false;
+
+    document.getElementById("memoryStatus").textContent =
+        `Nível ${memoryLevel} - ${totalImages*2} cartas`;
+
+    const grid = document.getElementById("memoryGrid");
+    grid.innerHTML = "";
+
+    memoryCards.forEach((emoji,index) => {
+
+        const card = document.createElement("button");
+        card.className = "memory-card";
+        card.textContent = "❔";
+        card.setAttribute("aria-label","Carta escondida");
+
+        card.onclick = () => flipMemory(card,index,emoji);
+
+        grid.appendChild(card);
+
+    });
+}
+
+function flipMemory(card,index,emoji) {
+
+    if(memoryLocked || card.classList.contains("matched")
+       || selectedCards.some(c => c.index === index)) return;
+
+    card.textContent = emoji;
+
+    selectedCards.push({card,index,emoji});
+
+    if(selectedCards.length === 2) {
+
+        memoryLocked = true;
+
+        const [first,second] = selectedCards;
+
+        if(first.emoji === second.emoji) {
+
+            first.card.classList.add("matched");
+            second.card.classList.add("matched");
+
+            memoryMatches++;
+            selectedCards = [];
+            memoryLocked = false;
+
+            if(memoryMatches === memoryCards.length/2) {
+
+                if(memoryLevel === 4) {
+
+                    document.getElementById("memoryStatus").textContent =
+                        "🏆 PARABÉNS! VOCÊ COMPLETOU TODOS OS NÍVEIS!";
+
+                    return;
+                }
+
+                memoryLevel++;
+
+                document.getElementById("memoryStatus").textContent =
+                    "🎉 FASE CONCLUÍDA! Preparando próximo nível...";
+
+                setTimeout(createMemoryLevel,1200);
+
+            }
+
+        } else {
+
+            setTimeout(() => {
+
+                first.card.textContent = "❔";
+                second.card.textContent = "❔";
+
+                selectedCards = [];
+                memoryLocked = false;
+
+            },800);
+
+        }
+    }
+}
+
+/* JOGO DA FORCA COM DICAS */
+
+const words = [
+
+    {word:"VIDEO GAME",hint:"Aparelho eletrônico usado para jogar jogos digitais."},
+    {word:"CONTROLE",hint:"Acessório usado para comandar personagens e ações nos jogos."},
+    {word:"JOGADOR",hint:"Pessoa que participa de uma partida."},
+    {word:"MEMORIA",hint:"Jogo em que você precisa encontrar pares iguais."},
+    {word:"QUEBRA CABECA",hint:"Desafio em que você precisa montar uma imagem com peças."},
+    {word:"CAMPEONATO",hint:"Competição entre vários participantes ou equipes."},
+    {word:"ESTRATEGIA",hint:"É necessário pensar antes de tomar decisões para vencer."},
+    {word:"AVENTURA",hint:"Tipo de jogo que envolve exploração e desafios."},
+    {word:"ARCADE",hint:"Estilo clássico de jogos encontrado em máquinas de fliperama."},
+    {word:"TABULEIRO",hint:"Superfície onde são disputados jogos como xadrez e damas."},
+    {word:"PERSONAGEM",hint:"Figura controlada ou encontrada dentro de um jogo."},
+    {word:"MISTERIO",hint:"Desafio que envolve descobrir algo desconhecido."},
+    {word:"DESAFIO",hint:"Uma tarefa que exige habilidade para ser superada."},
+    {word:"DIVERSAO",hint:"Aquilo que sentimos quando estamos nos divertindo."},
+    {word:"PUZZLE",hint:"Palavra em inglês usada para jogos de quebra-cabeça."},
+    {word:"TORNEIO",hint:"Competição organizada com vários participantes."}
+
+];
+
+let secretWord = "";
+let secretHint = "";
+let guessedLetters = [];
+let errors = 0;
+let hangFinished = false;
+
+function startHangman() {
+
+    const selected = words[
+        Math.floor(Math.random() * words.length)
+    ];
+
+    secretWord = selected.word;
+    secretHint = selected.hint;
+
+    guessedLetters = [];
+    errors = 0;
+    hangFinished = false;
+
+    renderHangman();
+}
+
+function renderHangman() {
+
+    const display = [...secretWord].map(letter => {
+
+        if(letter === " ") return " ";
+
+        return guessedLetters.includes(letter) ? letter : "_";
+
+    }).join("");
+
+    document.getElementById("hangWord").textContent = display;
+
+    document.getElementById("hangStatus").textContent =
+        `Erros: ${errors}/6`;
+
+    document.getElementById("hangHint").textContent =
+        "💡 DICA: " + secretHint;
+
+    const letters = document.getElementById("hangLetters");
+
+    letters.innerHTML = "";
+
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(letter => {
+
+        const button = document.createElement("button");
+
+        button.textContent = letter;
+
+        button.disabled =
+            guessedLetters.includes(letter) || hangFinished;
+
+        button.onclick = () => guessLetter(letter);
+
+        letters.appendChild(button);
+
+    });
+
+    const won = [...secretWord].every(letter =>
+        letter === " " || guessedLetters.includes(letter)
+    );
+
+    if(won) {
+
+        hangFinished = true;
+
+        document.getElementById("hangStatus").textContent =
+            "🏆 PARABÉNS! VOCÊ ACERTOU!";
+
+    } else if(errors >= 6) {
+
+        hangFinished = true;
+
+        document.getElementById("hangStatus").textContent =
+            `❌ FIM DE JOGO! Palavra: ${secretWord}`;
+
+    }
+}
+
+function guessLetter(letter) {
+
+    if(hangFinished) return;
+
+    guessedLetters.push(letter);
+
+    if(!secretWord.includes(letter)) {
+        errors++;
+    }
+
+    renderHangman();
+}
+
+/* QUEBRA-CABEÇA 12 PEÇAS */
+
+const puzzleImages = [
+
+    "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=700",
+    "https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=700",
+    "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=700",
+    "https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=700",
+    "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=700"
+
+];
+
+let puzzleOrder = [];
+let puzzleSelected = null;
+let currentPuzzleImage = "";
+
+function startPuzzle() {
+
+    currentPuzzleImage =
+        puzzleImages[Math.floor(Math.random()*puzzleImages.length)];
+
+    puzzleOrder = Array.from({length:12},(_,i)=>i);
+
+    do {
+        puzzleOrder.sort(() => Math.random()-.5);
+    } while(puzzleOrder.every((value,index)=>value===index));
+
+    puzzleSelected = null;
+
+    renderPuzzle();
+}
+
+function renderPuzzle() {
+
+    const grid = document.getElementById("puzzleGrid");
+    grid.innerHTML = "";
+
+    puzzleOrder.forEach((piece,index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "puzzle-piece";
+
+        const row = Math.floor(piece/3);
+        const col = piece%3;
+
+        button.style.backgroundImage =
+            `url("${currentPuzzleImage}")`;
+
+        button.style.backgroundSize = "300% 400%";
+
+        button.style.backgroundPosition =
+            `${col*50}% ${row*33.333333}%`;
+
+        if(puzzleSelected === index) {
+            button.classList.add("selected");
+        }
+
+        button.setAttribute("aria-label",`Peça ${piece+1}`);
+
+        button.onclick = () => selectPuzzlePiece(index);
+
+        grid.appendChild(button);
+
+    });
+
+    const won = puzzleOrder.every((value,index)=>value===index);
+
+    document.getElementById("puzzleStatus").textContent =
+        won
+        ? "🏆 PARABÉNS! QUEBRA-CABEÇA COMPLETO!"
+        : "Organize as 12 peças para completar a imagem!";
+}
+
+function selectPuzzlePiece(index) {
+
+    if(puzzleOrder.every((value,i)=>value===i)) return;
+
+    if(puzzleSelected === null) {
+
+        puzzleSelected = index;
+
+    } else {
+
+        const temp = puzzleOrder[puzzleSelected];
+
+        puzzleOrder[puzzleSelected] = puzzleOrder[index];
+        puzzleOrder[index] = temp;
+
+        puzzleSelected = null;
+
+    }
+
+    renderPuzzle();
+}
+
+/* GERADOR DE PALPITES POR SONHOS */
+
+const dreamDictionary = {
+
+    "cachorro":"02",
+    "cao":"02",
+    "gato":"14",
+    "leao":"16",
+    "tigre":"22",
+    "cavalo":"11",
+    "elefante":"12",
+    "passaro":"05",
+    "aguia":"02",
+    "cobra":"09",
+    "peixe":"19",
+    "vaca":"25",
+    "boi":"21",
+    "macaco":"17",
+    "borboleta":"04",
+    "rato":"23",
+    "porco":"18",
+    "coelho":"10",
+    "urso":"23",
+    "aranha":"01",
+    "mar":"03",
+    "agua":"03",
+    "rio":"03",
+    "chuva":"03",
+    "lua":"12",
+    "sol":"07",
+    "estrela":"06",
+    "casa":"08",
+    "dinheiro":"09",
+    "ouro":"09",
+    "carro":"11",
+    "moto":"11",
+    "aviao":"12",
+    "viagem":"12",
+    "igreja":"13",
+    "casamento":"15",
+    "bebe":"16",
+    "crianca":"16",
+    "comida":"18",
+    "festa":"19",
+    "morte":"20",
+    "morrer":"20",
+    "sonho":"21",
+    "fogo":"24",
+    "floresta":"25",
+    "flor":"25",
+    "montanha":"26",
+    "praia":"03",
+    "barco":"04",
+    "caminho":"05",
+    "escada":"06",
+    "chave":"07",
+    "porta":"08",
+    "relogio":"09",
+    "roupa":"10",
+    "telefone":"11",
+    "amigo":"12",
+    "familia":"13",
+    "dinossauro":"14",
+    "fantasma":"15"
+
+};
+
+function normalizeText(text) {
+
+    return text.toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g,"")
+        .replace(/[^a-z0-9\s]/g," ");
+
+}
+
+function generateDream() {
+
+    const text = document.getElementById("dreamText").value.trim();
+
+    if(text.length < 3) {
+        alert("Conte um pouco mais sobre seu sonho!");
+        return;
+    }
+
+    const normalized = normalizeText(text);
+
+    const wordsFound = normalized.split(/\s+/);
+
+    let associations = [];
+
+    wordsFound.forEach(word => {
+
+        if(dreamDictionary[word]) {
+            associations.push(dreamDictionary[word]);
+        }
+
+    });
+
+    let group;
+
+    if(associations.length > 0) {
+
+        group = associations[
+            Math.floor(Math.random()*associations.length)
+        ];
+
+    } else {
+
+        let sum = 0;
+
+        for(let i=0;i<normalized.length;i++) {
+            sum += normalized.charCodeAt(i)*(i+1);
+        }
+
+        group = String((sum % 25)+1).padStart(2,"0");
+
+    }
+
+    const randomPair = Math.floor(Math.random()*100)
+        .toString().padStart(2,"0");
+
+    const number = group + randomPair;
+
+    document.getElementById("dreamNumber").textContent = number;
+
+    document.getElementById("dreamMeaning").textContent =
+        associations.length
+        ? `Seu texto apresentou uma associação simbólica com o grupo ${group}.`
+        : "Seu palpite foi criado a partir das características do texto informado.";
+
+    document.getElementById("dreamResult").style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>
